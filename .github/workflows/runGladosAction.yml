@@ -1,4 +1,3 @@
----
 name: 开始每日签到
 
 on:
@@ -6,6 +5,7 @@ on:
   schedule:
     # UTC 1点30分(北京时间 9点30分)
     - cron: 30 1 * * *
+  # 标星时触发工作流程
   watch:
     types: [started]
 
@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 glados.py
         env:
-          GLADOS_COOKIE: "${{ secrets.GLADOS_COOKIE }}"
+          RAILGUN_COOKIE: "${{ secrets.RAILGUN_COOKIE }}"
+          RAILGUN_AUTHORIZATION: "${{ secrets.RAILGUN_AUTHORIZATION }}"
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
       - uses: gautamkrishnar/keepalive-workflow@v2
